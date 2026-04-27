@@ -1,0 +1,21 @@
+# Worktrees
+.worktrees/
+
+# Next.js
+.next/
+out/
+node_modules/
+
+# Database
+data/crm.db
+data/crm.db-journal
+
+# Env
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PM2
+ecosystem.config.js
