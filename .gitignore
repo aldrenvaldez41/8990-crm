@@ -17,15 +17,26 @@
 /build
 
 # misc
-.DS_Store
 *.pem
+
+# Database
+data/crm.db
+data/crm.db-journal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PM2
+ecosystem.config.js
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
+# Env
+.env
 .env*.local
 
 # vercel
