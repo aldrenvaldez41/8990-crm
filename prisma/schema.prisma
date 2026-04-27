@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Lead {
+  id               Int       @id @default(autoincrement())
+  dateAdded        DateTime  @default(now())
+  fullName         String
+  mobile           String
+  fbProfile        String?
+  source           String
+  campaign         String?
+  project          String
+  workArea         String?
+  rentingNow       Boolean   @default(false)
+  budgetRange      String?
+  budgetMonthly    Int?
+  buyingTimeline   String
+  leadScore        Int       @default(0)
+  status           String    @default("New")
+  lastContactDate  DateTime?
+  nextFollowUpDate DateTime?
+  preferredContact String?
+  notes            String?
+  assignedTo       String
+  outcome          String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  activities   Activity[]
+  commissions  Commission[]
+}
+
+model Activity {
+  id           Int      @id @default(autoincrement())
+  date         DateTime @default(now())
+  leadId       Int
+  lead         Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  agent        String
+  activityType String
+  summary      String?
+  nextStep     String?
+  createdAt    DateTime @default(now())
+}
+
+model Commission {
+  id                 Int       @id @default(autoincrement())
+  leadId             Int?
+  lead               Lead?     @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  leadName           String
+  project            String
+  unitPrice          Float
+  commissionPct      Float
+  expectedCommission Float
+  status             String    @default("Expected")
+  dateReceived       DateTime?
+  agent              String
+  notes              String?
+  createdAt          DateTime  @default(now())
+}

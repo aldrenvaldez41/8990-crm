@@ -1,0 +1,21 @@
+{
+  "agents": ["Aldren", "Cherry"],
+  "projects": [
+    "Batangas - Bayanihan Town",
+    "Batangas City - Urban Deca Homes",
+    "Cavite & Muntinlupa - Urban Deca Homes",
+    "Edsa Mandaluyong - Urban Deca Tower",
+    "Marilao Bulacan - Urban Deca Homes",
+    "Meycauayan Bulacan - Deca Homes",
+    "Ortigas Pasig - Urban Deca Homes",
+    "Cubao Quezon City - Urban Deca Tower"
+  ],
+  "sources": ["Meta Ads", "Organic FB", "Referral", "TikTok", "Walk-in", "Groups"],
+  "statuses": ["New", "Contacted", "Warm", "Viewing Set", "Viewing Done", "Reserved", "Lost"],
+  "buyingTimelines": ["30 Days", "60 Days", "90 Days", "Exploring"],
+  "preferredContacts": ["Call", "Messenger", "SMS", "WhatsApp"],
+  "outcomes": ["Won", "Lost", "Pending"],
+  "activityTypes": ["Call", "Message", "Viewing", "Site Visit", "Reservation", "Other"],
+  "commissionStatuses": ["Expected", "Received", "Forfeited"],
+  "budgetThreshold": 15000
+}
