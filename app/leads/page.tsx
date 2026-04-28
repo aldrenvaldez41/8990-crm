@@ -7,7 +7,7 @@ import { LeadsTable } from '@/components/leads/LeadsTable'
 import { LeadModal } from '@/components/leads/LeadModal'
 import { ActivityLogModal } from '@/components/leads/ActivityLogModal'
 import type { AppConfig } from '@/lib/types'
-import type { Lead } from '@prisma/client'
+import type { Lead } from '@/lib/types'
 
 type LeadWithCount = Lead & { _count: { activities: number } }
 

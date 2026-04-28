@@ -2,7 +2,7 @@
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { Lead } from '@prisma/client'
+import type { Lead } from '@/lib/types'
 
 function getRowClass(lead: Lead): string {
   if (lead.leadScore >= 70) return 'bg-orange-100'

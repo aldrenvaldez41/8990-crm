@@ -11,9 +11,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import type { AppConfig } from '@/lib/types'
-import type { Lead } from '@prisma/client'
+import type { Lead } from '@/lib/types'
 
-type LeadFormData = z.infer<typeof leadCreateSchema>
+type LeadFormData = z.input<typeof leadCreateSchema>
 
 interface LeadModalProps {
   open: boolean

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { CommissionsTable } from '@/components/commissions/CommissionsTable'
 import { CommissionModal } from '@/components/commissions/CommissionModal'
 import type { AppConfig } from '@/lib/types'
-import type { Commission } from '@prisma/client'
+import type { Commission } from '@/lib/types'
 
 export default function CommissionsPage() {
   const [commissions, setCommissions] = useState<Commission[]>([])

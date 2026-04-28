@@ -1,6 +1,6 @@
 'use client'
 
-import type { Activity } from '@prisma/client'
+import type { Activity } from '@/lib/types'
 
 type ActivityWithLead = Activity & { lead: { fullName: string } | null }
 

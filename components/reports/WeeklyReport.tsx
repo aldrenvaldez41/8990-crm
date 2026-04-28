@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import type { Lead } from '@prisma/client'
+import type { Lead } from '@/lib/types'
 
 export function WeeklyReport() {
   const [upcomingLeads, setUpcomingLeads] = useState<Lead[]>([])

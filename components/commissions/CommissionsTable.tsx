@@ -1,6 +1,6 @@
 'use client'
 
-import type { Commission } from '@prisma/client'
+import type { Commission } from '@/lib/types'
 
 interface CommissionsTableProps {
   commissions: Commission[]

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import type { AppConfig } from '@/lib/types'
-import type { Lead } from '@prisma/client'
+import type { Lead } from '@/lib/types'
 
 type ActivityFormData = z.infer<typeof activityCreateSchema>
 

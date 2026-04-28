@@ -11,9 +11,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import type { AppConfig } from '@/lib/types'
-import type { Commission } from '@prisma/client'
+import type { Commission } from '@/lib/types'
 
-type CommissionFormData = z.infer<typeof commissionCreateSchema>
+type CommissionFormData = z.input<typeof commissionCreateSchema>
 
 interface CommissionModalProps {
   open: boolean
