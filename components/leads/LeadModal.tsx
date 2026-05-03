@@ -21,9 +21,11 @@ interface LeadModalProps {
   onSaved: () => void
   lead?: Lead | null
   config: AppConfig
+  isAdmin?: boolean
+  onDelete?: () => void
 }
 
-export function LeadModal({ open, onClose, onSaved, lead, config }: LeadModalProps) {
+export function LeadModal({ open, onClose, onSaved, lead, config, isAdmin, onDelete }: LeadModalProps) {
   const isEdit = !!lead
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<LeadFormData>({
     resolver: zodResolver(leadCreateSchema),
@@ -168,11 +170,18 @@ export function LeadModal({ open, onClose, onSaved, lead, config }: LeadModalPro
             <Label>Notes</Label>
             <Textarea {...register('notes')} rows={3} />
           </div>
-          <div className="col-span-2 flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Saving…' : isEdit ? 'Save Changes' : 'Add Lead'}
-            </Button>
+          <div className="col-span-2 flex items-center gap-2 pt-2">
+            {isAdmin && isEdit && onDelete && (
+              <Button type="button" variant="destructive" onClick={onDelete}>
+                Delete Lead
+              </Button>
+            )}
+            <div className="ml-auto flex gap-2">
+              <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Saving…' : isEdit ? 'Save Changes' : 'Add Lead'}
+              </Button>
+            </div>
           </div>
         </form>
       </DialogContent>

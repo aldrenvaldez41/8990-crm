@@ -2,7 +2,6 @@
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { activityCreateSchema } from '@/lib/schemas'
 import { z } from 'zod'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -11,7 +10,13 @@ import { Textarea } from '@/components/ui/textarea'
 import type { AppConfig } from '@/lib/types'
 import type { Lead } from '@/lib/types'
 
-type ActivityFormData = z.infer<typeof activityCreateSchema>
+const activityFormSchema = z.object({
+  agent: z.string().min(1),
+  activityType: z.string().min(1),
+  summary: z.string().optional(),
+  nextStep: z.string().optional(),
+})
+type ActivityFormData = z.infer<typeof activityFormSchema>
 
 interface ActivityLogModalProps {
   open: boolean
@@ -23,7 +28,7 @@ interface ActivityLogModalProps {
 
 export function ActivityLogModal({ open, onClose, onSaved, lead, config }: ActivityLogModalProps) {
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<ActivityFormData>({
-    resolver: zodResolver(activityCreateSchema),
+    resolver: zodResolver(activityFormSchema),
   })
 
   async function onSubmit(data: ActivityFormData) {

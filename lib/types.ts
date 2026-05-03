@@ -1,5 +1,6 @@
 export interface AppConfig {
   agents: string[]
+  admins: string[]
   projects: string[]
   sources: string[]
   statuses: string[]

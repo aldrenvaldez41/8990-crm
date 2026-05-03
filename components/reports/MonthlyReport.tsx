@@ -36,7 +36,7 @@ export function MonthlyReport() {
     <div className="space-y-6">
       <div className="bg-white border rounded-lg p-6">
         <h2 className="text-sm font-semibold text-gray-700 mb-4">Ad Campaign Data (Manual Input)</h2>
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div>
             <Label>Ad Spend (₱)</Label>
             <Input type="number" value={adSpend} onChange={e => setAdSpend(e.target.value)} placeholder="0" />
@@ -62,7 +62,7 @@ export function MonthlyReport() {
       <div className="bg-white border rounded-lg p-6">
         <h2 className="text-sm font-semibold text-gray-700 mb-4">CRM Metrics — This Month (Auto)</h2>
         {!metrics ? <p className="text-sm text-gray-500">Loading…</p> : (
-          <div className="grid grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
               { label: 'Total Leads',  value: metrics.totalLeads   },
               { label: 'Reservations', value: metrics.reservations },

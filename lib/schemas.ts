@@ -1,5 +1,12 @@
 import { z } from 'zod'
 
+const dateField = z.string().optional().nullable().transform((val) => {
+  if (!val || val.trim() === '') return null
+  // Coerce date-only strings (YYYY-MM-DD) to full ISO DateTime
+  if (/^\d{4}-\d{2}-\d{2}$/.test(val)) return new Date(val + 'T00:00:00.000Z').toISOString()
+  return val
+})
+
 export const leadCreateSchema = z.object({
   fullName: z.string().min(1),
   mobile: z.string().min(1),
@@ -13,8 +20,8 @@ export const leadCreateSchema = z.object({
   budgetMonthly: z.number().int().positive().optional().nullable(),
   buyingTimeline: z.string().min(1),
   status: z.string().default('New'),
-  lastContactDate: z.string().datetime().optional().nullable(),
-  nextFollowUpDate: z.string().datetime().optional().nullable(),
+  lastContactDate: dateField,
+  nextFollowUpDate: dateField,
   preferredContact: z.string().optional(),
   notes: z.string().optional(),
   assignedTo: z.string().min(1),
@@ -29,7 +36,7 @@ export const activityCreateSchema = z.object({
   activityType: z.string().min(1),
   summary: z.string().optional(),
   nextStep: z.string().optional(),
-  date: z.string().datetime().optional(),
+  date: z.string().optional(),
 })
 
 export const activityUpdateSchema = activityCreateSchema.partial()
@@ -42,7 +49,7 @@ export const commissionCreateSchema = z.object({
   commissionPct: z.number().positive(),
   expectedCommission: z.number().positive(),
   status: z.string().default('Expected'),
-  dateReceived: z.string().datetime().optional().nullable(),
+  dateReceived: z.string().optional().nullable(),
   agent: z.string().min(1),
   notes: z.string().optional(),
 })

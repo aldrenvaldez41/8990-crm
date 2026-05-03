@@ -18,7 +18,7 @@ export function CommissionsTable({ commissions, onEdit }: CommissionsTableProps)
 
   return (
     <div className="space-y-2">
-      <div className="flex gap-4">
+      <div className="flex gap-3 flex-wrap">
         <div className="bg-white border rounded-lg px-4 py-3">
           <p className="text-xs text-gray-500">Total Expected</p>
           <p className="text-lg font-bold text-slate-800">{fmt(totalExpected)}</p>

@@ -1,5 +1,6 @@
 {
   "agents": ["Aldren", "Cherry"],
+  "admins": ["Aldren"],
   "projects": [
     "Batangas - Bayanihan Town",
     "Batangas City - Urban Deca Homes",

@@ -15,7 +15,7 @@ export function KpiCards({ totalLeads, dueToday, hotLeads, reservations, lost }:
     { label: 'Lost',          value: lost,         color: 'text-gray-500'   },
   ]
   return (
-    <div className="grid grid-cols-5 gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 md:gap-4">
       {cards.map(c => (
         <div key={c.label} className="bg-white rounded-lg border p-4">
           <p className="text-xs text-gray-500 mb-1">{c.label}</p>

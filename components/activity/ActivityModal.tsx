@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { activityCreateSchema } from '@/lib/schemas'
@@ -8,9 +9,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import type { AppConfig } from '@/lib/types'
+import { Input } from '@/components/ui/input'
+import type { AppConfig, Activity } from '@/lib/types'
 
 type ActivityFormData = z.infer<typeof activityCreateSchema>
+type ActivityWithLead = Activity & { lead: { fullName: string } | null }
 
 interface ActivityModalProps {
   open: boolean
@@ -18,16 +21,46 @@ interface ActivityModalProps {
   onSaved: () => void
   config: AppConfig
   leads: { id: number; fullName: string }[]
+  activity?: ActivityWithLead | null
+  isAdmin?: boolean
+  onDelete?: () => void
 }
 
-export function ActivityModal({ open, onClose, onSaved, config, leads }: ActivityModalProps) {
+export function ActivityModal({
+  open,
+  onClose,
+  onSaved,
+  config,
+  leads,
+  activity,
+  isAdmin,
+  onDelete,
+}: ActivityModalProps) {
+  const isEdit = !!activity
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<ActivityFormData>({
     resolver: zodResolver(activityCreateSchema),
   })
 
+  useEffect(() => {
+    if (activity) {
+      reset({
+        leadId:       activity.leadId,
+        agent:        activity.agent,
+        activityType: activity.activityType,
+        summary:      activity.summary ?? '',
+        nextStep:     activity.nextStep ?? '',
+        date:         new Date(activity.date).toISOString().split('T')[0],
+      })
+    } else {
+      reset({ date: new Date().toISOString().split('T')[0] })
+    }
+  }, [activity, open, reset])
+
   async function onSubmit(data: ActivityFormData) {
-    await fetch('/api/activities', {
-      method: 'POST',
+    const url    = isEdit ? `/api/activities/${activity!.id}` : '/api/activities'
+    const method = isEdit ? 'PUT' : 'POST'
+    await fetch(url, {
+      method,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     })
@@ -40,7 +73,7 @@ export function ActivityModal({ open, onClose, onSaved, config, leads }: Activit
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Add Activity</DialogTitle>
+          <DialogTitle>{isEdit ? 'Edit Activity' : 'Add Activity'}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-2">
           <div>
@@ -65,6 +98,10 @@ export function ActivityModal({ open, onClose, onSaved, config, leads }: Activit
             </select>
           </div>
           <div>
+            <Label>Date</Label>
+            <Input type="date" {...register('date')} />
+          </div>
+          <div>
             <Label>Summary</Label>
             <Textarea {...register('summary')} rows={2} />
           </div>
@@ -72,11 +109,18 @@ export function ActivityModal({ open, onClose, onSaved, config, leads }: Activit
             <Label>Next Step</Label>
             <Textarea {...register('nextStep')} rows={2} />
           </div>
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Saving…' : 'Add Activity'}
-            </Button>
+          <div className="flex items-center gap-2 pt-1">
+            {isAdmin && isEdit && onDelete && (
+              <Button type="button" variant="destructive" onClick={onDelete}>
+                Delete
+              </Button>
+            )}
+            <div className="ml-auto flex gap-2">
+              <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Saving…' : isEdit ? 'Save Changes' : 'Add Activity'}
+              </Button>
+            </div>
           </div>
         </form>
       </DialogContent>

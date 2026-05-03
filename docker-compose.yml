@@ -1,0 +1,34 @@
+services:
+  8990-crm:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:/app/data/crm.db
+      - WEBHOOK_SECRET=d32200fe6e98bb97e80df452eca830254378e7a26e5d9317
+    labels:
+      - traefik.enable=true
+      # --- 8990-crm.buildwithaldren.com → CRM app, redirect / to /dashboard ---
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.rule=Host(`${TRAEFIK_SUBDOMAIN}.${TRAEFIK_HOST}`)
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.entrypoints=websecure
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.tls.certresolver=letsencrypt
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.service=${TRAEFIK_SUBDOMAIN}
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.middlewares=${TRAEFIK_SUBDOMAIN}-root-redirect
+      - traefik.http.services.${TRAEFIK_SUBDOMAIN}.loadbalancer.server.port=3000
+      - traefik.http.middlewares.${TRAEFIK_SUBDOMAIN}-root-redirect.redirectregex.regex=^https://[^/]+/?$$
+      - traefik.http.middlewares.${TRAEFIK_SUBDOMAIN}-root-redirect.redirectregex.replacement=https://${TRAEFIK_SUBDOMAIN}.${TRAEFIK_HOST}/dashboard
+      - traefik.http.middlewares.${TRAEFIK_SUBDOMAIN}-root-redirect.redirectregex.permanent=false
+      # --- crm.buildwithaldren.com → landing/sales page ---
+      - traefik.http.routers.crm.rule=Host(`crm.${TRAEFIK_HOST}`)
+      - traefik.http.routers.crm.entrypoints=websecure
+      - traefik.http.routers.crm.tls.certresolver=letsencrypt
+      - traefik.http.routers.crm.service=crm
+      - traefik.http.services.crm.loadbalancer.server.port=3000
+    networks:
+      - traefik-proxy
+
+networks:
+  traefik-proxy:
+    external: true
